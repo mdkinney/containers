@@ -1,0 +1,23 @@
+# GitHub Action Workflow for building the Ubuntu 24 All images.
+
+# SPDX-License-Identifier: BSD-2-Clause-Patent
+
+name: "Ubuntu 24 All Images"
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'Ubuntu-24-All/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'Ubuntu-24-All/**'
+
+jobs:
+  Build_Image:
+      uses: ./.github/workflows/build-image.yaml
+      with:
+        image_base_name: "Ubuntu-24-All"
+        sub_images: "dev test build"
